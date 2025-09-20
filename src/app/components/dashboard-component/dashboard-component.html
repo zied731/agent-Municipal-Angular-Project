@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+
+  <header class="dashboard-header">
+    <h1>Dashboard - Agent Municipal</h1>
+    <div class="agent-info">
+      <span>Bienvenue, {{ agentConnecte?.prenom }} {{ agentConnecte?.nom }}</span>
+      <button (click)="deconnexion()">Déconnexion</button>
+    </div>
+  </header>
+
+  <section class="stats-cards">
+    <div class="card">
+      <h3>Total Véhicules</h3>
+      <p>{{ totalVehicules }}</p>
+    </div>
+    <div class="card status-warning">
+      <h3>En Attente</h3>
+      <p>{{ vehiculesEnAttente }} ({{ pourcentageEnAttente }}%)</p>
+    </div>
+    <div class="card status-success">
+      <h3>Libérés</h3>
+      <p>{{ vehiculesLiberes }} ({{ pourcentageLiberes }}%)</p>
+    </div>
+    <div class="card status-danger">
+      <h3>Détruits</h3>
+      <p>{{ vehiculesDetruits }} ({{ pourcentageDetruits }}%)</p>
+    </div>
+  </section>
+
+  <section class="stats-lieux">
+    <h2>Statistiques par lieu</h2>
+    <table>
+      <thead>
+      <tr>
+        <th>Lieu</th>
+        <th>Total</th>
+        <th>En Attente</th>
+        <th>Libérés</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let stat of statistiquesParLieu">
+        <td>{{ stat.lieu }}</td>
+        <td>{{ stat.total }}</td>
+        <td>{{ stat.enAttente }}</td>
+        <td>{{ stat.liberes }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="recent-activities">
+    <h2>Dernières activités</h2>
+    <ul>
+      <li *ngFor="let act of dernieresActivites">
+        <span class="act-type">{{ act.type }}</span>
+        <span class="act-desc">{{ act.description }}</span>
+        <span class="act-date">{{ formatDate(act.date) }}</span>
+        <span class="act-status" [ngClass]="getStatutClass(act.statut)">
+          {{ act.statut }}
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="actions">
+    <button (click)="ajouterVehicule()" class="btn-ajouter">Ajouter Véhicule</button>
+    <button (click)="voirTousVehicules()">Voir tous les Véhicules</button>
+    <button (click)="downloadReport()">Générer Rapport</button>
+  </section>
+
+</div>

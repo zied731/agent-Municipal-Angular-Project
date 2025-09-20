@@ -1,0 +1,92 @@
+<div class="vehicule-form-container">
+  <h2>Ajouter un véhicule</h2>
+
+  <!-- Bouton retour -->
+  <button class="btn-back" (click)="retourDashboard()">
+    ← Retour au dashboard
+  </button>
+
+  <form (ngSubmit)="addVehicule()" #vehiculeForm="ngForm" novalidate>
+
+    <div class="form-group">
+      <label for="immatriculation">Immatriculation</label>
+      <input type="text" id="immatriculation" name="immatriculation"
+             [(ngModel)]="vehicule.immatriculation" #immatriculation="ngModel"
+             required minlength="4" maxlength="10" pattern="[A-Z0-9-]+"/>
+      <div class="error" *ngIf="immatriculation.invalid && immatriculation.touched">
+        Immatriculation obligatoire, lettres et chiffres uniquement (4-10 caractères)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="marque">Marque</label>
+      <input type="text" id="marque" name="marque"
+             [(ngModel)]="vehicule.marque" #marque="ngModel"
+             required minlength="2"/>
+      <div class="error" *ngIf="marque.invalid && marque.touched">
+        Marque obligatoire (minimum 2 caractères)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="modele">Modèle</label>
+      <input type="text" id="modele" name="modele"
+             [(ngModel)]="vehicule.modele" #modele="ngModel"
+             required minlength="1"/>
+      <div class="error" *ngIf="modele.invalid && modele.touched">
+        Modèle obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="couleur">Couleur</label>
+      <input type="text" id="couleur" name="couleur"
+             [(ngModel)]="vehicule.couleur" #couleur="ngModel"
+             required pattern="^[a-zA-Z]+$"/>
+      <div class="error" *ngIf="couleur.invalid && couleur.touched">
+        Couleur obligatoire, lettres uniquement
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="statut">Statut</label>
+      <select id="statut" name="statut" [(ngModel)]="vehicule.statut" #statut="ngModel" required>
+        <option value="">-- Choisir un statut --</option>
+        <option value="en_attente">En attente</option>
+        <option value="libere">Libéré</option>
+        <option value="detruit">Détruit</option>
+      </select>
+      <div class="error" *ngIf="statut.invalid && statut.touched">
+        Statut obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lieu">Lieu</label>
+      <select id="lieu" name="lieu" [(ngModel)]="vehicule.lieu" #lieu="ngModel" required>
+        <option value="">-- Choisir un lieu --</option>
+        <option value="Centre">Centre</option>
+        <option value="Nord">Nord</option>
+        <option value="Sud">Sud</option>
+        <option value="Est">Est</option>
+      </select>
+      <div class="error" *ngIf="lieu.invalid && lieu.touched">
+        Lieu obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="observations">Observations</label>
+      <textarea id="observations" name="observations"
+                [(ngModel)]="vehicule.observations"
+                maxlength="200" placeholder="200 caractères max"></textarea>
+      <div class="char-count">{{vehicule.observations?.length || 0}} / 200</div>
+    </div>
+
+    <button type="submit" [disabled]="vehiculeForm.invalid">Ajouter Véhicule</button>
+
+  </form>
+
+  <div class="success-message" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+</div>
